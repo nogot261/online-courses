@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    container_name: online-courses-is
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: "replace-with-long-random-secret"
+      DATABASE_URL: "sqlite:////app/data/app.db"
+    volumes:
+      - ./data:/app/data

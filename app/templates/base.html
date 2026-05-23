@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "ИС онлайн-курсов" }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a href="/">ИС онлайн-курсов</a></div>
+    <nav class="nav">
+      {% if user %}
+        <a href="/">Главная</a>
+        <a href="/courses">Курсы</a>
+        <span class="user">{{ user.full_name }} · {{ user.role }}</span>
+        <form class="logout-form" action="/logout" method="post"><button class="btn secondary" type="submit">Выйти</button></form>
+      {% else %}
+        <a href="/login">Войти</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">Учебный прототип для дипломного проекта</footer>
+</body>
+</html>

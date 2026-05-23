@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: online-courses-is
+    env: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:////app/data/app.db
+    disk:
+      name: app-data
+      mountPath: /app/data
+      sizeGB: 1

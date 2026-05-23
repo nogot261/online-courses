@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Каталог курсов</h1>
+<div class="grid">
+  {% for course in courses %}
+    <section class="card">
+      <h2><a href="/courses/{{ course.id }}">{{ course.title }}</a></h2>
+      <p class="muted">Преподаватель: {{ course.teacher.full_name }}</p>
+      <p>{{ course.description }}</p>
+      <p><span class="badge">{{ course.status }}</span></p>
+      {% if course.id in enrolled_ids %}
+        <a class="btn secondary" href="/courses/{{ course.id }}">Открыть курс</a>
+      {% else %}
+        <form method="post" action="/courses/{{ course.id }}/enroll"><button type="submit">Записаться</button></form>
+      {% endif %}
+    </section>
+  {% endfor %}
+</div>
+
+{% if user.role in ["teacher", "admin"] %}
+<section class="card" style="margin-top: 20px;">
+  <h2>Создать курс</h2>
+  <form method="post" action="/courses/create">
+    <label>Название</label><input name="title" required>
+    <label>Описание</label><textarea name="description"></textarea>
+    <label>Статус</label><select name="status"><option value="published">published</option><option value="draft">draft</option></select>
+    <button type="submit">Создать</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

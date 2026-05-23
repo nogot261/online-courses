@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>{{ course.title }}</h1>
+  <p class="muted">Преподаватель: {{ course.teacher.full_name }} · статус: {{ course.status }}</p>
+  <p>{{ course.description }}</p>
+  {% if not is_enrolled and user.role == "student" %}
+    <form method="post" action="/courses/{{ course.id }}/enroll"><button type="submit">Записаться на курс</button></form>
+  {% endif %}
+</section>
+
+<div class="grid" style="margin-top: 20px;">
+  <section class="card">
+    <h2>Разделы и материалы</h2>
+    {% for section in sections %}
+      <div class="section">
+        <h3>{{ section.order_index }}. {{ section.title }}</h3>
+        {% for material in section.materials %}
+          <div class="material">
+            <strong>{{ material.title }}</strong> <span class="badge">{{ material.material_type }}</span>
+            {% if material.content %}<p>{{ material.content }}</p>{% endif %}
+            {% if material.url %}<p><a href="{{ material.url }}">Открыть материал</a></p>{% endif %}
+          </div>
+        {% endfor %}
+        {% if user.role in ["teacher", "admin"] %}
+          <form method="post" action="/sections/{{ section.id }}/materials/create">
+            <input name="title" placeholder="Новый материал" required>
+            <input name="material_type" placeholder="тип: text/link/file" value="text">
+            <textarea name="content" placeholder="содержание"></textarea>
+            <input name="url" placeholder="ссылка, если есть">
+            <button type="submit">Добавить материал</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </section>
+
+  <section class="card">
+    <h2>Задания</h2>
+    {% for task in tasks %}
+      <p><a href="/tasks/{{ task.id }}"><strong>{{ task.title }}</strong></a><br><span class="muted">Срок: {{ task.due_date or "не указан" }}</span></p>
+    {% endfor %}
+  </section>
+</div>
+
+{% if user.role in ["teacher", "admin"] %}
+<div class="grid" style="margin-top: 20px;">
+  <section class="card">
+    <h2>Добавить раздел</h2>
+    <form method="post" action="/courses/{{ course.id }}/sections/create">
+      <input name="title" placeholder="Название раздела" required>
+      <input name="order_index" type="number" value="1">
+      <button type="submit">Добавить</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Добавить задание</h2>
+    <form method="post" action="/courses/{{ course.id }}/tasks/create">
+      <input name="title" placeholder="Название задания" required>
+      <textarea name="description" placeholder="Описание"></textarea>
+      <input name="due_date" placeholder="Срок, например 2026-06-15">
+      <button type="submit">Добавить</button>
+    </form>
+  </section>
+</div>
+{% endif %}
+{% endblock %}

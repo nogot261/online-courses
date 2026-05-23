@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Личный кабинет</h1>
+<div class="grid">
+  <section class="card">
+    <h2>Мои курсы</h2>
+    {% if enrollments %}
+      {% for item in enrollments %}
+        <p><a href="/courses/{{ item.course.id }}">{{ item.course.title }}</a><br><span class="muted">запись от {{ item.created_at.strftime('%d.%m.%Y') }}</span></p>
+      {% endfor %}
+    {% else %}
+      <p class="muted">Вы пока не записаны на курсы.</p>
+    {% endif %}
+    <a class="btn" href="/courses">Перейти к каталогу</a>
+  </section>
+  <section class="card">
+    <h2>Уведомления</h2>
+    {% if notifications %}
+      {% for n in notifications %}
+        <p><span class="badge">{{ n.status }}</span> {{ n.text }}</p>
+      {% endfor %}
+    {% else %}
+      <p class="muted">Новых уведомлений нет.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
